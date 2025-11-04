@@ -34,9 +34,9 @@ func draw(stats []*client.Stat) {
 		y := float64(s.Delay)
 		if s.Name == "quicknode" {
 			qnPts = append(qnPts, plotter.XY{X: x, Y: y})
-		} else if s.Name == "chainstack" {
+		} else if s.Name == "blockdaemon-new" {
 			csPts = append(csPts, plotter.XY{X: x, Y: y})
-		} else if s.Name == "blockpi" {
+		} else if s.Name == "blockdaemon-old" {
 			bpPts = append(bpPts, plotter.XY{X: x, Y: y})
 		}
 	}
@@ -48,8 +48,8 @@ func draw(stats []*client.Stat) {
 
 	err := plotutil.AddLinePoints(p,
 		"quicknode", qnPts,
-		//"chainstack", csPts,
-		"blockpi", bpPts,
+		"blockdaemon-new", csPts,
+		"blockdaemon-old", bpPts,
 	)
 	if err != nil {
 		panic(err)

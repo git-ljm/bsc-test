@@ -23,15 +23,10 @@ type Provider struct {
 
 var providers = []Provider{
 	{
-		Name:         "blockpi",
-		HttpEndpoint: "",
-		WsEndpoint:   "",
-	},
-	{
-		Name:         "quicknode",
-		HttpEndpoint: "",
-		WsEndpoint:   "",
-	},
+                Name:         "blockdaemon-new",
+                HttpEndpoint: "",
+                // WsEndpoint:   "",
+        },
 }
 
 func main() {
@@ -79,7 +74,7 @@ func (p *Provider) run(ctx context.Context) ([]*client.Stat, error) {
 		return nil, fmt.Errorf("new rpc provider: %w", err)
 	}
 
-	return subscribeAndMeasure(ctx, cs, wsEndpoint)
+	return fetchAndMeasure(ctx, cs, httpEndpoint)
 }
 
 func subscribeAndMeasure(ctx context.Context, cs *client.RpcProvider, wsURL string) ([]*client.Stat, error) {
